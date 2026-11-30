@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cron-as-a-Service</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b0f17; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .card {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    padding: 56px 64px 0 64px; color: #e6e9ef;
+    background:
+      radial-gradient(800px 400px at 100% 0%, rgba(56, 189, 148, 0.14), transparent 60%),
+      radial-gradient(700px 380px at 0% 100%, rgba(99, 102, 241, 0.12), transparent 60%),
+      #0b0f17;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .tag { display: inline-block; font-size: 15px; color: #38bd94; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 62px; line-height: 1.05; font-weight: 750; letter-spacing: -0.02em; color: #f5f7fb; }
+  .desc { margin: 16px 0 0 0; font-size: 24px; line-height: 1.4; color: #a3adbf; max-width: 700px; }
+  .cronbox {
+    margin-top: 6px; width: 330px; border: 1px solid #243045; border-radius: 12px; background: rgba(17, 24, 38, 0.9);
+    padding: 16px 18px; font-size: 15px; line-height: 1.75; color: #c7cfdd;
+  }
+  .cronbox .expr { color: #38bd94; font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .cronbox .muted { color: #6b778c; }
+  .ok { color: #38bd94; } .bad { color: #f87171; } .warn { color: #fbbf24; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .pill { font-size: 15px; padding: 6px 14px; border-radius: 999px; border: 1px solid #2a3650; background: #121a29; color: #c7cfdd; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 30px; }
+  .hl { border: 1px solid #1f2a3d; border-left: 3px solid #38bd94; border-radius: 10px; background: rgba(18, 26, 41, 0.75); padding: 14px 18px; }
+  .hl b { display: block; font-size: 18px; color: #f0f3f8; margin-bottom: 4px; font-weight: 650; }
+  .hl span { font-size: 15.5px; color: #98a3b6; line-height: 1.4; }
+  .hl code { font-size: 14.5px; color: #8fe3c7; }
+  .footer {
+    position: absolute; left: 64px; right: 64px; bottom: 26px;
+    display: flex; justify-content: space-between; font-size: 16px; color: #6b778c;
+    border-top: 1px solid #1c2535; padding-top: 14px;
+  }
+  .footer .gh { color: #a3adbf; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div>
+      <div class="tag">Django · Celery Beat · REST API</div>
+      <h1>Cron-as-a-Service</h1>
+      <p class="desc">Register HTTP jobs with cron expressions. Get retries, execution history and failure alerts.</p>
+    </div>
+    <div class="cronbox mono">
+      <div class="expr">0 9 * * 1-5</div>
+      <div><span class="muted">POST</span> /report &nbsp;<span class="muted">Europe/Berlin</span></div>
+      <div><span class="bad">✗</span> attempt 1 &nbsp;500 <span class="muted">· retry in 30s</span></div>
+      <div><span class="bad">✗</span> attempt 2 &nbsp;502 <span class="muted">· retry in 60s</span></div>
+      <div><span class="ok">✓</span> attempt 3 &nbsp;200 <span class="muted">· 184 ms</span></div>
+    </div>
+  </div>
+
+  <div class="pills">
+    <span class="pill">Python 3.12</span>
+    <span class="pill">Django 5.2</span>
+    <span class="pill">Django REST Framework</span>
+    <span class="pill">Celery 5</span>
+    <span class="pill">django-celery-beat</span>
+    <span class="pill">Redis</span>
+    <span class="pill">SQLite</span>
+  </div>
+
+  <div class="grid">
+    <div class="hl"><b>Live schedule sync</b><span>Each job maps to its own Beat <code>PeriodicTask</code>; edits and pauses apply with no beat restart.</span></div>
+    <div class="hl"><b>Exponential backoff retries</b><span><code>backoff × 2^(attempt-1)</code>, grouped by <code>run_id</code> in the history.</span></div>
+    <div class="hl"><b>One alert, then one recovery</b><span>Fires after N failed runs in a row; webhook payload works with Slack as-is.</span></div>
+    <div class="hl"><b>Safe by default</b><span>Never-firing crons like <code>0 0 30 2 *</code> rejected; SSRF guard on URLs. 31 tests.</span></div>
+  </div>
+
+  <div class="footer">
+    <span class="gh mono">github.com/Prathamesh0923</span>
+    <span class="mono">/api/jobs · /run · /pause · /stats · /cron/preview</span>
+  </div>
+</div>
+</body>
+</html>

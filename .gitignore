@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# Node (if a frontend is ever added)
+node_modules/
+
+# Django / Celery
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+celerybeat-schedule*
+celerybeat.pid
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
